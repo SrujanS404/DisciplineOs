@@ -1,0 +1,8 @@
+{
+  "name": "DisciplineOS",
+  "description": "Personal daily routine, habit tracking, analytics, and adaptive discipline management platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

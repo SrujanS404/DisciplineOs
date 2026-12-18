@@ -1,0 +1,219 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile, workspace tier, onboarding status, and engine preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 200 },
+        "accountType": { "type": "string", "enum": ["personal", "creator", "coach", "business"] },
+        "organizationId": { "type": "string", "maxLength": 128 },
+        "timezone": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "onboardingCompleted": { "type": "boolean" },
+        "focusGoals": { "type": "array" },
+        "adaptiveEngineEnabled": { "type": "boolean" },
+        "themePreference": { "type": "string", "enum": ["light", "dark", "system"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "accountType", "timezone", "onboardingCompleted", "adaptiveEngineEnabled", "createdAt", "updatedAt"]
+    },
+    "Routine": {
+      "title": "Routine",
+      "description": "A recurring user routine with weekday schedules and ordered activities.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 500 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "weekdays": { "type": "array" },
+        "active": { "type": "boolean" },
+        "activities": { "type": "array" },
+        "organizationId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "category", "weekdays", "active", "activities", "createdAt", "updatedAt"]
+    },
+    "RoutineTemplate": {
+      "title": "RoutineTemplate",
+      "description": "Reusable routine template saved by a user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 500 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "activities": { "type": "array" },
+        "isShared": { "type": "boolean" },
+        "organizationId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "category", "activities", "createdAt", "updatedAt"]
+    },
+    "ActivityInstance": {
+      "title": "ActivityInstance",
+      "description": "Date-specific scheduled activity occurrence preserving historical status independently of routine edits.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "routineId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "routineTitle": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "activityId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "startTime": { "type": "string", "pattern": "^\\d{2}:\\d{2}$" },
+        "endTime": { "type": "string", "pattern": "^\\d{2}:\\d{2}$" },
+        "durationMinutes": { "type": "integer" },
+        "priority": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+        "notes": { "type": "string", "maxLength": 500 },
+        "reminderMinutesBefore": { "type": "integer" },
+        "status": { "type": "string", "enum": ["pending", "completed", "missed", "skipped"] },
+        "completedAt": { "type": "string" },
+        "completedLate": { "type": "boolean" },
+        "skipReason": { "type": "string", "maxLength": 300 },
+        "missedReason": { "type": "string", "maxLength": 300 },
+        "order": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "routineId", "routineTitle", "activityId", "title", "category", "date", "startTime", "endTime", "durationMinutes", "priority", "status", "order", "createdAt", "updatedAt"]
+    },
+    "DailySummary": {
+      "title": "DailySummary",
+      "description": "Computed daily completion summary cached per date.",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "completedCount": { "type": "integer" },
+        "missedCount": { "type": "integer" },
+        "skippedCount": { "type": "integer" },
+        "pendingCount": { "type": "integer" },
+        "eligibleCount": { "type": "integer" },
+        "focusMinutes": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["date", "userId", "completedCount", "missedCount", "skippedCount", "pendingCount", "eligibleCount", "focusMinutes", "updatedAt"]
+    },
+    "JournalEntry": {
+      "title": "JournalEntry",
+      "description": "Daily structured discipline reflection entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "wentWell": { "type": "string", "maxLength": 2000 },
+        "missedWhat": { "type": "string", "maxLength": 2000 },
+        "missedWhy": { "type": "string", "maxLength": 2000 },
+        "improveTomorrow": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "date", "wentWell", "missedWhat", "missedWhy", "improveTomorrow", "createdAt", "updatedAt"]
+    },
+    "AchievementRecord": {
+      "title": "AchievementRecord",
+      "description": "Unlocked discipline achievement milestone.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "key": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 300 },
+        "unlockedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "key", "title", "description", "unlockedAt"]
+    },
+    "NotificationSettings": {
+      "title": "NotificationSettings",
+      "description": "User reminder and browser notification preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "activityReminders": { "type": "boolean" },
+        "upcomingReminders": { "type": "boolean" },
+        "dailyRoutineReminder": { "type": "boolean" },
+        "dailyReminderTime": { "type": "string", "pattern": "^\\d{2}:\\d{2}$" },
+        "eodReviewReminder": { "type": "boolean" },
+        "eodReviewTime": { "type": "string", "pattern": "^\\d{2}:\\d{2}$" },
+        "weeklyReviewReminder": { "type": "boolean" },
+        "browserNotificationsEnabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "activityReminders", "upcomingReminders", "dailyRoutineReminder", "eodReviewReminder", "weeklyReviewReminder", "browserNotificationsEnabled", "updatedAt"]
+    },
+    "AdaptiveRecommendation": {
+      "title": "AdaptiveRecommendation",
+      "description": "Adaptive Discipline Engine recommendation with evidence and user resolution state.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["reschedule_slot", "trim_duration", "reduce_load", "weekday_adjust", "recovery_plan"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "problem": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "evidence": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "suggestedImprovement": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "expectedBenefit": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected"] },
+        "targetRoutineId": { "type": "string", "maxLength": 128 },
+        "targetActivityId": { "type": "string", "maxLength": 128 },
+        "proposedStartTime": { "type": "string", "maxLength": 10 },
+        "proposedEndTime": { "type": "string", "maxLength": 10 },
+        "proposedDurationMinutes": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "type", "title", "problem", "evidence", "suggestedImprovement", "expectedBenefit", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/profile/{docId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile and workspace settings isolated per user."
+    },
+    "/users/{userId}/routines/{routineId}": {
+      "schema": { "$ref": "#/entities/Routine" },
+      "description": "User-owned recurring routines."
+    },
+    "/users/{userId}/templates/{templateId}": {
+      "schema": { "$ref": "#/entities/RoutineTemplate" },
+      "description": "User-owned reusable routine templates."
+    },
+    "/users/{userId}/activityInstances/{instanceId}": {
+      "schema": { "$ref": "#/entities/ActivityInstance" },
+      "description": "Date-specific scheduled activity completion records."
+    },
+    "/users/{userId}/dailySummaries/{date}": {
+      "schema": { "$ref": "#/entities/DailySummary" },
+      "description": "Cached daily summary metrics keyed by yyyy-MM-dd."
+    },
+    "/users/{userId}/journalEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/JournalEntry" },
+      "description": "User daily reflection journal entries."
+    },
+    "/users/{userId}/achievements/{achievementId}": {
+      "schema": { "$ref": "#/entities/AchievementRecord" },
+      "description": "User unlocked achievement milestones."
+    },
+    "/users/{userId}/notificationSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/NotificationSettings" },
+      "description": "User reminder preferences."
+    },
+    "/users/{userId}/adaptiveRecommendations/{recId}": {
+      "schema": { "$ref": "#/entities/AdaptiveRecommendation" },
+      "description": "Adaptive Discipline Engine recommendations and user decisions."
+    }
+  }
+}
